@@ -1,0 +1,8 @@
+{
+  "gnss": {
+    "gnss_topic": "/fix",
+    "min_baseline": 5.0,
+    "t_max_diff": 0.05
+  }
+
+}
