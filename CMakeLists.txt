@@ -20,6 +20,15 @@ find_package(nav_msgs REQUIRED)
 find_package(rclcpp_components REQUIRED)
 
 
+# Check if GTSAM_POINTS was compiled with CUDA support
+if(gtsam_points_USE_CUDA OR GTSAM_POINTS_USE_CUDA)
+  add_definitions(-DGTSAM_POINTS_USE_CUDA)
+  message(STATUS "gtsam_points CUDA support enabled")
+else()
+  message(STATUS "gtsam_points CUDA support NOT enabled")
+endif()
+
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
