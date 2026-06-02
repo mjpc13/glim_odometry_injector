@@ -18,6 +18,7 @@ find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(rclcpp_components REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 
 # Check if GTSAM_POINTS was compiled with CUDA support
@@ -54,7 +55,7 @@ target_link_libraries(glim_odometry_injector
   glim::glim
 )
 
-ament_target_dependencies(glim_odometry_injector rclcpp sensor_msgs nav_msgs)
+ament_target_dependencies(glim_odometry_injector rclcpp sensor_msgs nav_msgs ament_index_cpp)
 
 install(
   TARGETS glim_odometry_injector
@@ -62,6 +63,11 @@ install(
   LIBRARY DESTINATION lib
   ARCHIVE DESTINATION lib
   RUNTIME DESTINATION bin
+)
+
+install(
+  DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}
 )
 
 ament_package()

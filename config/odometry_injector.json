@@ -1,8 +1,23 @@
 {
-  "gnss": {
-    "gnss_topic": "/fix",
-    "min_baseline": 5.0,
-    "t_max_diff": 0.05
-  }
+  "odometry_injector": {
+    "odom_topic": "/devo/odometry",
+    "stamp_offset": 0.0,
 
+    // Transform points from GLIM's optimized X frame into the odometry
+    // message child frame. For the current setup this is base_link <- xsens_imu.
+    "T_child_sensor": [
+      -0.015121,
+      -0.046950,
+      0.058600,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+
+    // GTSAM precisions are inverse variances. These defaults correspond to
+    // about 1.8 deg rotational sigma and 10 cm translational sigma.
+    "rotation_precision": 1000.0,
+    "translation_precision": 100.0
+  }
 }
